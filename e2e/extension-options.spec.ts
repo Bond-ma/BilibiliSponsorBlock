@@ -387,8 +387,8 @@ test("updates node status when a background request opens the circuit", async ({
     await expect(primaryRow.locator("#primaryServerHealth")).toHaveText("可用");
 
     const endpoint = "/api/voteOnSponsorTime";
-    await extensionContext.unroute("https://bsbsb.top/**");
-    await extensionContext.route(`https://bsbsb.top${endpoint}`, async (route) => {
+    await extensionContext.unroute("https://bilibili-sponsorblock-server.bondma.workers.dev/**");
+    await extensionContext.route(`https://bilibili-sponsorblock-server.bondma.workers.dev${endpoint}`, async (route) => {
         await route.fulfill({ status: 503, body: "Unavailable" });
     });
 
@@ -431,16 +431,16 @@ test("uses a later mirror when earlier nodes fail a hash request", async ({
     const endpoint = "/api/skipSegments/abcd";
     const requestedAddresses: string[] = [];
     const responses = [
-        ["https://bsbsb.top", 503, "Unavailable"],
+        ["https://bilibili-sponsorblock-server.bondma.workers.dev", 503, "Unavailable"],
         ["https://bsbsb.cc", 503, "Unavailable"],
-        ["http://103.236.70.57:9876", 200, "[]"],
+        ["https://bsbsb.top", 200, "[]"],
     ] as const;
 
     const requiredHostPermissions = await extensionServiceWorker.evaluate(async () => {
         const origins = [
-            "https://bsbsb.top/*",
+            "https://bilibili-sponsorblock-server.bondma.workers.dev/*",
             "https://bsbsb.cc/*",
-            "http://103.236.70.57/*",
+            "https://bsbsb.top/*",
         ];
         return Promise.all(
             origins.map(
@@ -453,7 +453,7 @@ test("uses a later mirror when earlier nodes fail a hash request", async ({
     });
     expect(requiredHostPermissions).toEqual([false, false, false]);
 
-    await extensionContext.unroute("https://bsbsb.top/**");
+    await extensionContext.unroute("https://bilibili-sponsorblock-server.bondma.workers.dev/**");
     for (const [address, status, body] of responses) {
         await extensionContext.route(`${address}${endpoint}`, async (route) => {
             requestedAddresses.push(address);
@@ -483,7 +483,7 @@ test("uses a later mirror when earlier nodes fail a hash request", async ({
 
     await extensionPage.locator("#serverMirrorToggle").click();
     await expect(
-        extensionPage.locator(".server-node-row").filter({ hasText: "103.236.70.57:9876" })
+        extensionPage.locator(".server-node-row").filter({ hasText: "bsbsb.top" })
     ).toHaveClass(/active/);
 });
 
@@ -493,11 +493,11 @@ test("retries a safe read on only one mirror", async ({ extensionContext, extens
     const endpoint = "/api/chapterNames";
     const requestedAddresses: string[] = [];
     const responses = [
-        ["https://bsbsb.top", 503],
+        ["https://bilibili-sponsorblock-server.bondma.workers.dev", 503],
         ["https://bsbsb.cc", 200],
     ] as const;
 
-    await extensionContext.unroute("https://bsbsb.top/**");
+    await extensionContext.unroute("https://bilibili-sponsorblock-server.bondma.workers.dev/**");
     for (const [address, status] of responses) {
         await extensionContext.route(`${address}${endpoint}**`, async (route) => {
             requestedAddresses.push(address);
