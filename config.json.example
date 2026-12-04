@@ -1,5 +1,5 @@
 {
-    "serverAddress": "https://bilibili-sponsorblock-server.workers.dev",
+    "serverAddress": "https://bilibili-sponsorblock-server.bondma.workers.dev",
     "mirrorServerAddresses": ["https://bsbsb.top", "https://bsbsb.cc"],
     "testingServerAddress": "http://127.0.0.1:8787",
     "serverAddressComment": "This specifies the default SponsorBlock server to connect to",

@@ -5,7 +5,7 @@
         "nodes": [
             {
                 "id": "official-primary",
-                "address": "https://bilibili-sponsorblock-server.workers.dev",
+                "address": "https://bilibili-sponsorblock-server.bondma.workers.dev",
                 "kind": "primary"
             },
             {
