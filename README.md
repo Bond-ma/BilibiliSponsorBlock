@@ -1,9 +1,27 @@
-# 项目停止维护公告
+# BilibiliSponsorBlock（Cloudflare Workers 适配版）
 
-各位朋友，到了说再见的时候了。因为收到相关合规通知，经慎重考虑，本项目今日正式停止维护并下架。
+本分支/仓库基于原 [BilibiliSponsorBlock](https://github.com/hanydd/BilibiliSponsorBlock) 浏览器扩展，将默认服务端节点配置为指向自建的 **Cloudflare Workers + D1** 后端。
 
-从 2024 年 1 月我们的fork敲下第一行代码，到 2024 年 4 月 11 日上架 Chrome 商店，再到今天 2026 年 12 月 4 日，整整 967 天。一路走来，有被大家推荐后用户猛涨的惊喜，也有中途的种种波折。前阵子刚在 0.18.0 版本里上线了“个人贡献日历”，原本还规划了不少有意思的新特性，可能很多人还没来得及发现，就要先告别了。唯一有些遗憾的，是我平时总习惯闷头写代码、在社区里不太活跃，和大家交流得不算多，错过了不少好点子。
+## 配置自己的 Worker 地址
 
-目前配套服务端已经彻底停止，本仓库也正在清理中，各大浏览器扩展商店也在同步下架中。感谢大家的理解，也请不要对本项目进行二次分发或传播。
+1. 复制示例配置为本地构建配置：
+   ```bash
+   cp config.json.example config.json
+   ```
+2. 将 `config.json` 与 `ota/servers.json` 中的 `https://bilibili-sponsorblock-server.workers.dev` 替换为你自己部署的 Worker 域名（或绑定的自定义域名）。
+3. 构建扩展：
+   ```bash
+   npm install
+   npm run build:chrome   # 产物输出至 dist/，可在 Chrome 开发者模式加载
+   ```
 
-衷心感谢这 967 天里每一位用过，点过 Star，提过 Issue 和 PR，或者顺手点过一次提交的朋友。江湖路远，咱们下个开源项目再见！
+## 测试
+
+```bash
+npm run test-without-building   # 运行 Jest 单元测试
+npm run lint                    # ESLint 检查
+```
+
+## 协议
+
+本项目遵循 GPL-3.0 开源协议。
