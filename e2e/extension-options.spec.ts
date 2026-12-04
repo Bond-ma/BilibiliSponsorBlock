@@ -276,7 +276,7 @@ test("shows mirror servers as individual rows and removes one", async ({
     await expect(settings.locator("[data-server-kind='custom'] .server-node-badge.community")).toHaveText(labels.custom);
     await expect(settings.locator("#primaryServerRow")).toHaveAttribute("data-server-kind", "primary");
     await expect(settings.locator("[data-server-kind='alias'] .server-node-address")).toHaveText("https://bsbsb.cc");
-    await expect(settings.locator("[data-server-kind='mirror'] .server-node-address")).toHaveText("http://103.236.70.57:9876");
+    await expect(settings.locator("[data-server-kind='mirror'] .server-node-address")).toHaveText("https://bsbsb.top");
 
     const communityMirror = settings.locator(".server-node-row").filter({ hasText: "mirror-community.test" });
     await communityMirror.locator("[data-server-action='remove']").click();
